@@ -1142,6 +1142,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
+name = "df-double-balloon"
+version = "0.1.0"
+dependencies = [
+ "drawing-function-build",
+ "drawing-function-preview",
+ "drawing-function-sdk",
+]
+
+[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2554,15 +2563,6 @@ dependencies = [
  "web-sys",
  "windows",
  "zbus",
-]
-
-[[package]]
-name = "my-drawing-function"
-version = "0.1.0"
-dependencies = [
- "drawing-function-build",
- "drawing-function-preview",
- "drawing-function-sdk",
 ]
 
 [[package]]

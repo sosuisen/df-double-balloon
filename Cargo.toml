@@ -3,9 +3,9 @@
 # your plugin. The name becomes the name of the plugin file: dist/<name>.wasm
 # ---------------------------------------------------------------------------
 [package]
-name = "my-drawing-function"
+name = "df-double-balloon"
 version = "0.1.0"
-authors = []
+authors = ["sosuisen"]
 license = "MIT"
 edition = "2024"
 publish = false
