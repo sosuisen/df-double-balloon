@@ -1,7 +1,7 @@
 # Do not change this file. It gives the two commands of the template.
 #
 # cargo preview   opens a window that draws your drawing function
-# cargo wasm      builds and checks the plugin file: dist/<name>.wasm
+# cargo wasm      builds and checks the plugin file: dist/<namespace>.<name>.wasm
 [alias]
 preview = "run --features preview --bin drawing-function-preview"
 wasm = "run --features wasm --bin wasm"

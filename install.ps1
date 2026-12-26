@@ -19,11 +19,13 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-$name = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].name
 $folder = Join-Path $env:USERPROFILE ".sss-zine/drawing-functions"
 if ($Subfolder -ne "") {
     $folder = Join-Path $folder $Subfolder
 }
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
-Copy-Item -Force "dist/$name.wasm" $folder
-Write-Output "Copied to $(Join-Path $folder "$name.wasm")"
+# `cargo wasm` leaves one plugin file in dist: <namespace>.<name>.wasm
+foreach ($file in Get-ChildItem "dist/*.wasm") {
+    Copy-Item -Force $file.FullName $folder
+    Write-Output "Copied to $(Join-Path $folder $file.Name)"
+}

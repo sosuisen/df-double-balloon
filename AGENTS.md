@@ -16,6 +16,12 @@ git clone https://github.com/sosuisen/drawing-function-template.git <name>
 cd <name>
 git remote rename origin template
 git remote add origin <url>
+```
+
+Then, before the first push, change `namespace = "sosuisen"` in `src/lib.rs` to the owner of their repository, in lower case, and commit it. The checks on GitHub fail with the namespace of the sample.
+
+```
+git commit -am "chore: set the namespace"
 git push -u origin main
 ```
 
@@ -34,7 +40,8 @@ git push -u origin main
    - **Are there values that do not work together?** These become validation errors.
    - **What are the name and the description that the user of the app reads, in English and in Japanese?**
    - **What are the labels and the error messages in English and in Japanese?** The app shows them in its own language. Offer a translation when the developer gives only one language.
-   - **What is the name of the plugin file?** It is the package name in `Cargo.toml`. Ask also for the authors and the license of `[package]`.
+   - **What is the package name?** It is the `name` of `[package]` in `Cargo.toml`, and a part of the name of the plugin file. Ask also for the authors and the license of `[package]`.
+   - **Who is the owner of the GitHub repository of the plugin?** It is the account name or the organization name. Write it in lower case as `namespace` in `src/lib.rs`. The sample has `sosuisen`. The plugin file is `dist/<namespace>.<name>.wasm`.
    - **How should the figure change with the size of its frame?** Ask about a wide, a tall, a small and a large frame. The app stretches the picture to the frame and does not keep its ratio. With `draw_in_frame`, the function can draw for the frame. For example, a circle stays round, or a line keeps its width.
 4. Tell the developer the fields that you plan, as a table: label, type, range and default. Start to write code after the developer agrees.
 
@@ -120,6 +127,7 @@ These are the ones that agents break most. `docs/rules.md` has all of them.
 - Do not panic. Do not use `unwrap` on a value that can fail with the values of the user.
 - Do not write a coordinate that is infinite or NaN into the SVG. Check every division by a value of the user.
 - Do not name the arguments struct `DrawingFunction`.
+- Do not leave the `namespace` of the sample. With a namespace that is not the owner of the repository, `cargo wasm` passes on your machine and fails on GitHub Actions. When people already use the plugin, do not change the namespace.
 - Take the name for `Invalid::field` from `Self::FIELD` of the arguments struct.
 - Do not name your own types `Color` or `Seed`.
 - When people already use the plugin, do not change the name of a field or of a choice variant, and raise `plugin_version` by 1 when you change the fields or the picture. Ask the developer whether the plugin is already in use.
@@ -170,7 +178,7 @@ Write these parts, in this order.
    ```
    cargo preview           # open a window that draws the figure
    cargo test              # run the tests
-   cargo wasm              # build and check dist/<name>.wasm
+   cargo wasm              # build and check dist/<namespace>.<name>.wasm
    ./install.sh            # macOS and Linux: copy the plugin file into the app
    .\install.ps1           # Windows: copy the plugin file into the app
    ```

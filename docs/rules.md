@@ -32,7 +32,7 @@ When the two differ, the API document is right.
 | `tools/` | do not change | The small programs that `cargo preview` and `cargo wasm` run. |
 | `.cargo/config.toml`, `rust-toolchain.toml` | do not change | The two commands and the Rust version. |
 | `install.sh`, `install.ps1` | do not change | The scripts that copy the plugin file. |
-| `.github/workflows/ci.yml` | do not change | The checks that GitHub runs for your repository. |
+| `.github/workflows/ci.yml` | do not change | The checks that GitHub runs for your repository, and the Release of the plugin file. |
 | `docs/rules.md`, `docs/rules.ja.md` | do not change | The rules. |
 | `AGENTS.md` | may add to | The instructions for a coding agent. |
 
@@ -45,6 +45,7 @@ You write the definition with attributes on a struct.
 ```rust
 #[derive(Arguments)]
 #[drawing_function(
+    namespace = "sosuisen",
     name(en = "Star", ja = "星"),
     description(en = "Draws a star.", ja = "星を描きます。"),
     plugin_version = 1
@@ -69,6 +70,7 @@ enum Outline {
 }
 ```
 
+- `namespace` tells your plugins from the plugins of other people. See "The namespace".
 - `name` is what the user reads in the menu. Write it in English with `en` and in Japanese with `ja`. Neither text may be empty.
 - `description` is one or two sentences for the user, in English and in Japanese. You may leave it out. When you write it, neither text may be empty.
 - `plugin_version` is a whole number, 1 or more. See "The plugin version".
@@ -208,6 +210,7 @@ The app refuses a plugin or a picture that goes over one of these.
 | The number of validation errors of one call | 64 |
 | The length of a name, a label, a value, a message, and of `name` and `description` | 1KiB |
 | The number of languages of one name, one description, one label or one message | 16 |
+| The length of the namespace | 39 characters |
 
 The frame size has a range too. The app keeps it, so you do not check it.
 
@@ -260,11 +263,22 @@ What this means for you:
 - The app saves the plugin version with each figure. A figure that was made with an older version asks your plugin for that version.
 - With this template, your plugin answers only its present version. A figure of an older version shows that it is not compatible, and the user cannot change its values. So raise the version only when you must.
 
+## The namespace
+
+- The namespace has 1 to 39 characters: lower-case letters, digits and `-`. It does not start or end with `-`. The code does not compile with another namespace.
+- Write the owner of your GitHub repository, in lower case. The sample has `sosuisen`.
+- The plugin file is `dist/<namespace>.<name>.wasm`. `<name>` is the package name in `Cargo.toml`.
+- `cargo wasm` first deletes every `.wasm` file in `dist`. So `dist` holds one plugin file after it passes, and none after a check fails. When the code does not compile, `cargo wasm` stops before it deletes, and an older file stays.
+- On GitHub Actions, `cargo wasm` fails when the namespace is not the owner of the repository. It reads the owner from `GITHUB_REPOSITORY_OWNER` and compares it in lower case. On your own machine, it does not compare.
+- The app does not compare the namespace with the name of the file. Do not rename the plugin file.
+- Do not change the namespace of a plugin that people already use. A saved figure finds its plugin by the name of the file.
+
 ## What the two commands check
 
 | Check | `cargo preview` | `cargo wasm` |
 | --- | --- | --- |
 | The definition follows the rules | yes | yes |
+| The namespace is the owner of the repository | no | yes, on GitHub Actions |
 | The SVG has `width` and `height`, and is inside the length and depth limits | yes, for the values on screen | yes, for the sets below |
 | Skia can draw the SVG | yes, you see it | no |
 | Validation errors and panics | shows them | fails on a panic |
