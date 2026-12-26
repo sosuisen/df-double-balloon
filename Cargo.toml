@@ -1,6 +1,7 @@
 # ---------------------------------------------------------------------------
 # Change this part: the name, the version, the authors and the license of
-# your plugin. The name becomes the name of the plugin file: dist/<name>.wasm
+# your plugin. The name becomes a part of the name of the plugin file:
+# dist/<namespace>.<name>.wasm
 # ---------------------------------------------------------------------------
 [package]
 name = "df-double-balloon"
@@ -39,15 +40,15 @@ preview = ["dep:drawing-function-preview"]
 wasm = ["dep:drawing-function-build"]
 
 [dependencies]
-drawing-function-sdk = { git = "https://github.com/sosuisen/sss-zine", rev = "eff59a7cce1e87ef5ecb9e80d76b883d1ebb035d" }
+drawing-function-sdk = { git = "https://github.com/sosuisen/sss-zine", rev = "33da53bf7e9bef3c28d24353d297222b6599ad3d" }
 
 # You may add your own dependencies under this line. They become a part of
 # the plugin file, so they must build for wasm32-unknown-unknown.
 
 # The plugin file does not hold these two. Keep the three `rev` values the same.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-drawing-function-preview = { git = "https://github.com/sosuisen/sss-zine", rev = "eff59a7cce1e87ef5ecb9e80d76b883d1ebb035d", optional = true }
-drawing-function-build = { git = "https://github.com/sosuisen/sss-zine", rev = "eff59a7cce1e87ef5ecb9e80d76b883d1ebb035d", optional = true }
+drawing-function-preview = { git = "https://github.com/sosuisen/sss-zine", rev = "33da53bf7e9bef3c28d24353d297222b6599ad3d", optional = true }
+drawing-function-build = { git = "https://github.com/sosuisen/sss-zine", rev = "33da53bf7e9bef3c28d24353d297222b6599ad3d", optional = true }
 
 # The plugin file is a release build.
 [profile.release]

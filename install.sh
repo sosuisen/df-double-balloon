@@ -18,8 +18,10 @@ esac
 cd "$(dirname "$0")"
 cargo wasm
 
-name=$(cargo metadata --no-deps --format-version 1 | sed 's/^{"packages":\[{"name":"\([^"]*\)".*/\1/')
+# `cargo wasm` leaves one plugin file in dist: <namespace>.<name>.wasm
 folder="$HOME/.sss-zine/drawing-functions${subfolder:+/$subfolder}"
 mkdir -p "$folder"
-cp "dist/$name.wasm" "$folder/"
-echo "Copied to $folder/$name.wasm"
+for file in dist/*.wasm; do
+    cp "$file" "$folder/"
+    echo "Copied to $folder/$(basename "$file")"
+done

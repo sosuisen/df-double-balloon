@@ -55,7 +55,7 @@ rustupで入れた[Rust](https://rustup.rs/)が要ります。
 ```
 cargo preview           # フキダシを描く窓を開く
 cargo test              # テストを実行する
-cargo wasm              # dist/df-double-balloon.wasmを作り、確かめる
+cargo wasm              # dist/sosuisen.df-double-balloon.wasmを作り、確かめる
 ./install.sh            # macOSとLinux: プラグインのファイルをアプリへ写す
 .\install.ps1           # Windows: プラグインのファイルをアプリへ写す
 ```

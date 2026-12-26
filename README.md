@@ -55,7 +55,7 @@ You need [Rust](https://rustup.rs/), installed with rustup.
 ```
 cargo preview           # open a window that draws the balloons
 cargo test              # run the tests
-cargo wasm              # build and check dist/df-double-balloon.wasm
+cargo wasm              # build and check dist/sosuisen.df-double-balloon.wasm
 ./install.sh            # macOS and Linux: copy the plugin file into the app
 .\install.ps1           # Windows: copy the plugin file into the app
 ```
