@@ -22,6 +22,7 @@ use tail::{Bend, Tail};
 
 #[derive(Arguments)]
 #[drawing_function(
+    namespace = "sosuisen",
     name(en = "Double speech balloon", ja = "二重フキダシ"),
     description(
         en = "Draws two speech balloons of comics that overlap and share one outline.",
