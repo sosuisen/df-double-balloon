@@ -36,7 +36,7 @@ pub struct DoubleBalloon {
     #[field(
         label(en = "Corner radius", ja = "角の丸み"),
         min = 0.0,
-        max = 10000.0,
+        max = 100.0,
         default = 16.0
     )]
     corner_radius: f64,
@@ -52,14 +52,14 @@ pub struct DoubleBalloon {
     #[field(
         label(en = "Tail length", ja = "しっぽの長さ"),
         min = 1.0,
-        max = 10000.0,
+        max = 100.0,
         default = 30.0
     )]
     tail_length: f64,
     #[field(
         label(en = "Tail base width", ja = "しっぽの根元の幅"),
         min = 1.0,
-        max = 10000.0,
+        max = 100.0,
         default = 24.0
     )]
     tail_width: f64,
