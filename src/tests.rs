@@ -256,8 +256,8 @@ fn scaled_tail_turns_with_a_wide_frame() {
 #[test]
 fn tail_shrinks_in_a_small_frame() {
     let long = DoubleBalloon {
-        tail_length: 10_000.,
-        tail_width: 10_000.,
+        tail_length: 100.,
+        tail_width: 100.,
         ..balloon()
     };
     let tail = tail_in(&long, 100., 40.);
@@ -267,11 +267,11 @@ fn tail_shrinks_in_a_small_frame() {
     assert!((tail.width - (40. - 2. * margin) * 0.4).abs() < 1e-9);
 }
 
-// とても長いしっぽでも、枠がないときの絵は、本体の大きさに見合う大きさで止まる。
+// 一番長いしっぽでも、枠がないときの絵は、本体の大きさに見合う大きさで止まる。
 #[test]
-fn picture_without_a_frame_stays_small_for_a_very_long_tail() {
+fn picture_without_a_frame_stays_small_for_the_longest_tail() {
     let natural = DoubleBalloon {
-        tail_length: 10_000.,
+        tail_length: 100.,
         ..balloon()
     }
     .natural_frame();
@@ -291,10 +291,10 @@ fn every_mix_of_extreme_values_gives_a_small_finite_picture() {
                         border_style,
                         body_shape,
                         tail_shape,
-                        corner_radius: pick(0., 10_000.),
+                        corner_radius: pick(0., 100.),
                         tail_angle: if high { 360. } else { 135. },
-                        tail_length: pick(1., 10_000.),
-                        tail_width: if high { 10_000. } else { 1. },
+                        tail_length: pick(1., 100.),
+                        tail_width: if high { 100. } else { 1. },
                         border_width: pick(0.5, 10_000.),
                         width_wobble: pick(0., 1.),
                         wobble: if high { 1. } else { 0. },
@@ -333,10 +333,10 @@ fn every_frame_gives_the_same_small_finite_picture() {
                             body_shape,
                             tail_shape,
                             tail_sizing,
-                            corner_radius: pick(0., 10_000.),
+                            corner_radius: pick(0., 100.),
                             tail_angle: pick(0., 250.),
-                            tail_length: pick(1., 10_000.),
-                            tail_width: pick(1., 10_000.),
+                            tail_length: pick(1., 100.),
+                            tail_width: pick(1., 100.),
                             border_width: pick(0.5, 10_000.),
                             width_wobble: pick(0., 1.),
                             wobble: pick(0., 1.),

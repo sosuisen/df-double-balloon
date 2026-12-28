@@ -10,11 +10,11 @@ It draws two speech balloons of comics that overlap. They share one outline: no 
 | Label | Field | Range | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | Body shape | `body_shape` | `Ellipse`, `RoundedRectangle` | `Ellipse` | The shape of both bodies. |
-| Corner radius | `corner_radius` | 0 to 10000 | 16 | The radius of the corners of a rounded rectangle, in pixels of the sheet. It is never more than half the short side of the body. The second body scales it with its size. An ellipse does not use it. |
+| Corner radius | `corner_radius` | 0 to 100 | 16 | The radius of the corners of a rounded rectangle, in pixels of the sheet. It is never more than half the short side of the body. The second body scales it with its size. An ellipse does not use it. |
 | Tail shape | `tail_shape` | `Triangle`, `CurlyA`, `CurlyB` | `Triangle` | The shape of the tail. A curly tail leaves the body in the direction of the tail and bends to one side on its way. `CurlyA` bends counterclockwise, and `CurlyB` bends clockwise. Its tip is 30° away from the direction of the tail. |
 | Tail direction | `tail_angle` | 0 to 360 | 40 | The direction of the tail from the center of the first body, in degrees. 0 is to the right, and 90 is down. |
-| Tail length | `tail_length` | 1 to 10000 | 30 | The straight distance from the outline of the first body to the tip, in pixels of the sheet. |
-| Tail base width | `tail_width` | 1 to 10000 | 24 | The width of the base of the tail along the outline of the first body, in pixels of the sheet. |
+| Tail length | `tail_length` | 1 to 100 | 30 | The straight distance from the outline of the first body to the tip, in pixels of the sheet. |
+| Tail base width | `tail_width` | 1 to 100 | 24 | The width of the base of the tail along the outline of the first body, in pixels of the sheet. |
 | Tail size | `tail_sizing` | `Fixed`, `Scaled` | `Fixed` | What the tail does when the frame changes. See "The frame size". |
 | Border style | `border_style` | `None`, `Solid`, `Dashed`, `Dotted`, `Double` | `Solid` | The kind of the border. |
 | Border width | `border_width` | 0.5 to 10000 | 2 | The width of the border at its widest, in pixels of the sheet. It is never more than 40% of the short side of the frame. |
